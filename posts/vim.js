@@ -626,7 +626,7 @@ const postObj = {
           <kbd>fx</kbd> puts you in Find mode and jumps to the nearest <code>x</code>
         </li>
         <li>
-          <kbd>;</kbd>/<kbd>,</kbd> jumps to the next/prev one
+          <kbd>f</kbd>/<kbd>F</kbd> jumps to the next/prev one
         </li>
         <li>
           <kbd>3fx</kbd> jumps to the 3rd <code>x</code> from you
@@ -643,7 +643,10 @@ const postObj = {
           <kbd>t</kbd> same as Find mode, but puts cursor before the found char
         </li>
         <li>
-          <kbd>t</kbd> searches for next char
+          <kbd>t</kbd>/<kbd>T</kbd> searches for next/prev char
+        </li>
+        <li>
+          <kbd>T</kbd> searches backwards
         </li>
       </ul>
 

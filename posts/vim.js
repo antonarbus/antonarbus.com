@@ -969,10 +969,7 @@ const postObj = {
           <kbd>?</kbd> phrase search prompt in backwards direction
         </li>
         <li>
-          <kbd>n</kbd> find next
-        </li>
-        <li>
-          <kbd>N</kbd> find next in reverse direction
+          <kbd>n</kbd>/<kbd>N</kbd> find next/prev
         </li>
         <li>
           <kbd>Ctrl+o</kbd> go back to older position

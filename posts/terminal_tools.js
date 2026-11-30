@@ -7,7 +7,7 @@ const postObj = {
   date: '2026.09.02',
   tags: ['terminal', 'tools', 'mac'],
   imgUrl: 'https://antonarbus.com/imgs/xxx.png',
-  desc: 'cheat sheet for modern CLI tools: ripgrep, fd, bat, eza, jq, fzf, zoxide, delta, trash-cli',
+  desc: 'cheat sheet for modern CLI tools: ripgrep, fd, bat, eza, jq, fzf, zoxide, delta, trash-cli, yazi',
   body: (
     <>
       <H>Terminal Tools</H>
@@ -290,6 +290,34 @@ const postObj = {
         </li>
         <li>
           <code>!</code> at the beginning of a pattern will negate the match
+        </li>
+      </ul>
+
+      <H>yazi</H>
+
+      <ul>
+        <li>Terminal file manager with previews, tabs, bulk selection, fast async I/O</li>
+        <li>
+          <Lnk path="https://yazi-rs.github.io">https://yazi-rs.github.io</Lnk>
+        </li>
+        <li>
+          <Code>brew install yazi</Code>, optional helpers: <code>fd</code>, <code>ripgrep</code>,{' '}
+          <code>fzf</code>, <code>zoxide</code> (used for search and jumps)
+        </li>
+        <li>
+          config in <code>~/.config/yazi/</code>: <code>yazi.toml</code>, <code>keymap.toml</code>,{' '}
+          <code>theme.toml</code>
+        </li>
+        <li>
+          use the <code>y</code> shell wrapper to <code>cd</code> into the last folder on quit
+        </li>
+        <li>
+          <Code>j k h l</Code> move, <Code>Space</Code> select, <Code>y x p</Code> copy / cut /
+          paste, <Code>d</Code> trash, <Code>a</Code> create, <Code>r</Code> rename,{' '}
+          <Code>z</Code> fzf jump, <Code>F1</Code> help
+        </li>
+        <li>
+          full cheatsheet in the <b>yazi</b> post
         </li>
       </ul>
     </>

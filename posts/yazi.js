@@ -97,6 +97,9 @@ const postObj = {
           parent folder (arrows work too)
         </li>
         <li>
+          <Code>H</Code> back in the history, <Code>L</Code> forward, like a browser
+        </li>
+        <li>
           <Code>gg</Code> top, <Code>G</Code> bottom
         </li>
         <li>

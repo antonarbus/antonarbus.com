@@ -163,7 +163,9 @@ const postObj = {
           <Code>Tab</Code> file info
         </li>
         <li>
-          <Code>w</Code> task manager
+          <Code>w</Code> task manager (<Code>j</Code>/<Code>k</Code> move, <Code>x</Code> cancel,{" "}
+          <Code>Esc</Code> close). The status bar shows <Code>N left</Code> for unfinished tasks, in
+          red if one failed
         </li>
       </ul>
 

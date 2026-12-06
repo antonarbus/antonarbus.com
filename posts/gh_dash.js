@@ -242,7 +242,7 @@ const postObj = {
 
       <p>
         gh-dash is the <b>PR inbox</b>: what I opened, where I am asked to review, and fast actions
-        on a PR. It is not for reading code, the diff is read in lazygit and nvim.
+        on a PR. It is not for reading code, the review is done in nvim with octo.nvim.
       </p>
 
       <ol>
@@ -260,13 +260,12 @@ const postObj = {
         </li>
         <li>
           <Code>C</Code> (or <Code>Space</Code>) checks the PR branch out in the local clone. Then
-          read the diff in lazygit in another tab, <Code>e</Code> on a line jumps to nvim to
-          investigate the real code
+          in nvim in that repo <Code>:Octo review</Code> to read the diff and write the review (see
+          the <code>octo.nvim</code> post)
         </li>
         <li>
           Back in gh-dash: <Code>v</Code> approve, <Code>c</Code> general comment, <Code>w</Code>{" "}
-          watch the CI. Line comments are done in the browser (<Code>o</Code>), inline threads are
-          the part the terminal does not do well. A plugin like octo.nvim does it inside nvim
+          watch the CI. Line comments and submitting the review are done in nvim with octo.nvim
         </li>
       </ol>
 

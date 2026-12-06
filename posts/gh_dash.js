@@ -223,10 +223,10 @@ const postObj = {
           <Code>a</Code> assign users, <Code>A</Code> unassign
         </li>
         <li>
-          <Code>L</Code> edit labels
+          <Code>V</Code> approve all pending workflows, for PRs (e.g. from forks) whose CI waits for approval
         </li>
         <li>
-          <Code>V</Code> approve all pending workflows, for PRs (e.g. from forks) whose CI waits for approval
+          <Code>L</Code> label
         </li>
         <li>
           <Code>t</Code> toggle smart filtering
@@ -237,3 +237,79 @@ const postObj = {
         In the input boxes (comment, assign) <Code>Ctrl+d</Code> submits and <Code>Esc</Code> or{" "}
         <Code>Ctrl+c</Code> cancels. Destructive actions ask for confirmation first.
       </p>
+
+      <H>Review workflow</H>
+
+      <p>
+        gh-dash is the <b>PR inbox</b>: what I opened, where I am asked to review, and fast actions
+        on a PR. It is not for reading code, the diff is read in lazygit and nvim.
+      </p>
+
+      <ol>
+        <li>
+          Keep <code>gh dash</code> open in a dedicated terminal tab, it refreshes itself every 5
+          minutes
+        </li>
+        <li>
+          Pick a PR in <b>Needs My Review</b>, skim the description in the preview pane (
+          <Code>e</Code> for the full text, <Code>]</Code> for the other tabs)
+        </li>
+        <li>
+          <Code>o</Code> opens the PR page in the browser, <Code>Y</Code> copies the link, to share
+          it or to paste it somewhere
+        </li>
+        <li>
+          <Code>C</Code> (or <Code>Space</Code>) checks the PR branch out in the local clone. Then
+          read the diff in lazygit in another tab, <Code>e</Code> on a line jumps to nvim to
+          investigate the real code
+        </li>
+        <li>
+          Back in gh-dash: <Code>v</Code> approve, <Code>c</Code> general comment, <Code>w</Code>{" "}
+          watch the CI. Line comments are done in the browser (<Code>o</Code>), inline threads are
+          the part the terminal does not do well. A plugin like octo.nvim does it inside nvim
+        </li>
+      </ol>
+
+      <H>Without gh-dash</H>
+
+      <Code block bash>{`
+        gh pr list --search "review-requested:@me"   # PRs waiting for my review
+        gh pr checkout 123                           # check out a PR
+        gh pr diff 123                               # diff in the terminal
+        gh pr view 123 --web                         # open in the browser
+        gh pr review 123 --approve                   # approve
+      `}</Code>
+
+      <H>Gotchas</H>
+
+      <ul>
+        <li>
+          Checkout is capital <Code>C</Code>, and it does nothing useful until{" "}
+          <Code>repoPaths</Code> points to the local clone
+        </li>
+        <li>
+          Editing the query with <Code>/</Code> is temporary, change the config for permanent
+          sections
+        </li>
+        <li>
+          Not logged in or token expired? <Code>gh auth status</Code>, then{" "}
+          <Code>gh auth login</Code>
+        </li>
+        <li>
+          Org with SSO may need the token authorized for the org on GitHub
+        </li>
+      </ul>
+    </>
+  ),
+};
+
+export default postObj;
+
+export const post = {
+  title: postObj.title,
+  date: postObj.date,
+  tags: postObj.tags,
+  desc: postObj.desc,
+  imgUrl: postObj.imgUrl || null,
+  bodyStr: jsxToStr(postObj.body),
+};

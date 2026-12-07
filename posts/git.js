@@ -376,16 +376,97 @@ const postObj = {
 
       <ul>
         <li>
-          <Code bash>git diff</Code> changes in files from the last commit (before next commit)
+          <Code bash>git diff</Code> unstaged changes (working tree vs staging area)
         </li>
         <li>
           <Code>
             git diff <i>read.me</i>
           </Code>{' '}
-          changes in file from the last commit
+          same, but for one file
         </li>
         <li>
-          <Code>git diff --staged</Code> changes in staged files (added) (regardless commits)
+          <Code>git diff --staged</Code> staged changes (added, but not committed yet)
+        </li>
+        <li>
+          <Code bash>git diff HEAD</Code> all uncommitted changes (staged and unstaged) on top of
+          the last commit
+        </li>
+        <li>
+          <Code bash>git diff main...HEAD</Code> committed changes on the current branch since it
+          split from <code>main</code> (3 dots), good for reviewing a branch before a PR
+        </li>
+        <li>
+          <Code bash>git diff main HEAD</Code> (2 dots) compares tips of both branches directly, so
+          it also shows changes that landed in <code>main</code> after the split
+        </li>
+      </ul>
+
+      <Hs>Between commits</Hs>
+
+      <ul>
+        <li>
+          <Code bash>git diff abc123 def456</Code> changes between two commits
+        </li>
+        <li>
+          <Code bash>git diff HEAD~1 HEAD</Code> changes made by the last commit
+        </li>
+        <li>
+          <Code bash>git show abc123</Code> changes made by one commit, with its message
+        </li>
+        <li>
+          <Code bash>git diff abc123 -- path/to/file</Code> limit the diff to one file or folder
+        </li>
+      </ul>
+
+      <Hs>Between branches</Hs>
+
+      <ul>
+        <li>
+          <Code bash>git diff main feature</Code> changes between two branches
+        </li>
+        <li>
+          <Code bash>git diff origin/main</Code> working tree vs remote branch, run{' '}
+          <code>git fetch</code> first
+        </li>
+        <li>
+          <Code bash>git diff --stat main...HEAD</Code> only list of changed files and line counts
+        </li>
+        <li>
+          <Code bash>git diff --name-only main...HEAD</Code> only file names
+        </li>
+      </ul>
+
+      <Hs>Split (side-by-side) view</Hs>
+
+      <ul>
+        <li>git itself can show only unified diff, there is no side-by-side flag</li>
+        <li>
+          use <Code bash>delta</Code> pager, it adds syntax highlighting, word-level highlights and
+          split view
+        </li>
+        <li>
+          <Code bash>brew install git-delta</Code>
+        </li>
+        <li>
+          <Code bash>git config --global core.pager delta</Code>
+        </li>
+        <li>
+          <Code bash>git config --global interactive.diffFilter 'delta --color-only'</Code>
+        </li>
+        <li>
+          <Code bash>git config --global delta.side-by-side true</Code> enable split view
+        </li>
+        <li>
+          <Code bash>git -c delta.side-by-side=true diff HEAD</Code> try split view once, without
+          changing config
+        </li>
+        <li>
+          <Code bash>git config --global delta.side-by-side false</Code> turn split view off
+        </li>
+        <li>split view needs a wide terminal, in a narrow one long lines wrap</li>
+        <li>
+          alternatives - <Code bash>git difftool -y --tool=vimdiff HEAD</Code> (one file at a
+          time), or the Source Control panel in VS Code
         </li>
       </ul>
 

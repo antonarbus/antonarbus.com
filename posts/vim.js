@@ -972,6 +972,15 @@ const postObj = {
           <kbd>n</kbd>/<kbd>N</kbd> find next/prev
         </li>
         <li>
+          <kbd>*</kbd> search forward for the whole word under the cursor
+        </li>
+        <li>
+          <kbd>#</kbd> same, but backwards
+        </li>
+        <li>
+          <kbd>g*</kbd>/<kbd>g#</kbd> same, but also match partial words (no word boundaries)
+        </li>
+        <li>
           <kbd>Ctrl+o</kbd> go back to older position
         </li>
         <li>

@@ -784,6 +784,10 @@ const postObj = {
         <li>
           <Code>kill -9 12345 23456 34567</Code> stop forcefully processes
         </li>
+        <li>
+          <Code>pkill -x AeroSpace</Code> kill by exact name, no PID needed (
+          <Code>pgrep -x</Code> previews matches, <Code>pkill -9 -x</Code> is forceful)
+        </li>
       </ul>
 
       <H>End of option arguments</H>
